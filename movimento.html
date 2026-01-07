@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Show do Milhão - Movimento Operário e Socialismo</title>
+    <style>
+    body {
+        font-family: 'Segoe UI', Tahoma, sans-serif;
+        background: radial-gradient(circle at top, #0f2027, #203a43, #2c5364);
+        color: #fff;
+        margin: 0;
+        min-height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+
+    .container {
+        width: 100%;
+        max-width: 700px;
+        padding: 20px;
+        box-sizing: border-box;
+    }
+
+    h1 {
+        text-align: center;
+        color: #f5c542;
+        letter-spacing: 2px;
+        margin-bottom: 25px;
+        text-shadow: 2px 2px 6px #000;
+    }
+
+    .question {
+        background: linear-gradient(180deg, #111, #1c1c1c);
+        border-radius: 20px;
+        padding: 25px;
+        border: 2px solid #f5c542;
+        box-shadow: 0 20px 40px rgba(0,0,0,0.8);
+        animation: fadeIn 0.6s ease;
+    }
+
+    .question p {
+        font-size: 1.2em;
+        margin-bottom: 20px;
+        text-align: center;
+    }
+
+    .options {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    .option {
+        background: linear-gradient(135deg, #1e90ff, #005bea);
+        border: none;
+        border-radius: 12px;
+        padding: 15px;
+        font-size: 1em;
+        font-weight: bold;
+        color: #fff;
+        cursor: pointer;
+        transition: all 0.3s ease;
+    }
+
+    .option:hover {
+        background: linear-gradient(135deg, #f5c542, #d4a017);
+        color: #000;
+        transform: scale(1.03);
+    }
+
+    .hints {
+        margin-top: 25px;
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
+    }
+
+    .hint-btn {
+        background: linear-gradient(135deg, #444, #222);
+        border: none;
+        border-radius: 10px;
+        padding: 12px;
+        font-weight: bold;
+        color: #fff;
+        cursor: pointer;
+        transition: background 0.3s, transform 0.2s;
+    }
+
+    .hint-btn:hover {
+        background: linear-gradient(135deg, #666, #333);
+        transform: scale(1.05);
+    }
+
+    .hint-btn:disabled {
+        background: #555;
+        opacity: 0.4;
+        cursor: not-allowed;
+        transform: none;
+    }
+
+    .feedback {
+        margin-top: 20px;
+        font-size: 1.3em;
+        text-align: center;
+        font-weight: bold;
+        color: #f5c542;
+    }
+
+    .score {
+        position: fixed;
+        top: 15px;
+        right: 15px;
+        background: #000;
+        padding: 12px 18px;
+        border-radius: 12px;
+        border: 2px solid #f5c542;
+        font-weight: bold;
+        box-shadow: 0 10px 20px rgba(0,0,0,0.6);
+    }
+
+    @keyframes fadeIn {
+        from {
+            opacity: 0;
+            transform: translateY(20px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    @media (max-width: 600px) {
+        h1 {
+            font-size: 1.3em;
+        }
+
+        .question p {
+            font-size: 1.05em;
+        }
+
+        .option {
+            padding: 12px;
+            font-size: 0.95em;
+        }
+    }
+</style>
+
+</head>
+<body>
+    <div class="score">Pontuação: <span id="score">0</span></div>
+    <div class="container">
+        <h1>Show do Milhão: Movimento Operário e Advento do Socialismo</h1>
+        <div id="quiz">
+            <!-- Perguntas serão inseridas aqui via JS -->
+        </div>
+    </div>
+
+    <script>
+        const questions = [
+            {
+                question: "Em que período ocorreu a Revolução Industrial?",
+                options: ["a) Séculos XV e XVI", "b) Séculos XVII e XVIII", "c) Séculos XVIII e XIX", "d) Século XX"],
+                correct: 2
+            },
+            {
+                question: "Qual foi uma consequência direta do crescimento das fábricas?",
+                options: ["a) Diminuição das cidades", "b) Crescimento urbano", "c) Fim do trabalho assalariado", "d) Retorno ao feudalismo"],
+                correct: 1
+            },
+            {
+                question: "Como era chamado o grupo de trabalhadores das fábricas?",
+                options: ["a) Burguesia", "b) Proletariado urbano", "c) Nobreza", "d) Clero"],
+                correct: 1
+            },
+            {
+                question: "Qual era uma característica comum das jornadas de trabalho?",
+                options: ["a) 6 horas diárias", "b) 8 horas diárias", "c) 12 a 16 horas diárias", "d) 4 horas diárias"],
+                correct: 2
+            },
+            {
+                question: "Os salários pagos aos operários eram, em geral:",
+                options: ["a) Altos", "b) Justos", "c) Baixos", "d) Iguais aos da burguesia"],
+                correct: 2
+            },
+            {
+                question: "Quem também trabalhava nas fábricas durante a Revolução Industrial?",
+                options: ["a) Apenas homens adultos", "b) Somente mulheres", "c) Crianças e mulheres", "d) Apenas idosos"],
+                correct: 2
+            },
+            {
+                question: "Como eram os ambientes de trabalho nas fábricas?",
+                options: ["a) Confortáveis e seguros", "b) Insalubres e perigosos", "c) Ao ar livre", "d) Totalmente automatizados"],
+                correct: 1
+            },
+            {
+                question: "O que não existia para os trabalhadores nesse período?",
+                options: ["a) Direitos trabalhistas", "b) Exploração", "c) Trabalho assalariado", "d) Fábricas"],
+                correct: 0
+            },
+            {
+                question: "O que motivou o surgimento do movimento operário?",
+                options: ["a) Satisfação dos trabalhadores", "b) Insatisfação com as condições de vida e trabalho", "c) Apoio da burguesia", "d) Avanços tecnológicos"],
+                correct: 1
+            },
+            {
+                question: "Qual foi uma forma de organização dos trabalhadores?",
+                options: ["a) Associações de ajuda mútua", "b) Partidos monárquicos", "c) Guildas medievais", "d) Exército"],
+                correct: 0
+            },
+            {
+                question: "Qual instituição passou a representar os trabalhadores?",
+                options: ["a) Igreja", "b) Estado", "c) Sindicatos", "d) Empresas"],
+                correct: 2
+            },
+            {
+                question: "Qual ação era comum nas lutas operárias?",
+                options: ["a) Greves e protestos", "b) Festivais culturais", "c) Campanhas militares", "d) Expansão colonial"],
+                correct: 0
+            },
+            {
+                question: "O que foi o ludismo?",
+                options: ["a) Reivindicação do voto", "b) Destruição de máquinas", "c) Criação dos sindicatos", "d) Defesa do liberalismo"],
+                correct: 1
+            },
+            {
+                question: "O cartismo defendia principalmente:",
+                options: ["a) Fim das fábricas", "b) Direito ao voto e reformas políticas", "c) Socialismo científico", "d) Monarquia absoluta"],
+                correct: 1
+            },
+            {
+                question: "Uma das principais reivindicações dos trabalhadores era:",
+                options: ["a) Aumento da jornada", "b) Redução da jornada de trabalho", "c) Fim dos salários", "d) Trabalho voluntário"],
+                correct: 1
+            },
+            {
+                question: "O socialismo surge como uma crítica a qual sistema?",
+                options: ["a) Feudalismo", "b) Capitalismo industrial", "c) Socialismo", "d) Mercantilismo"],
+                correct: 1
+            },
+            {
+                question: "Qual é um dos objetivos centrais do socialismo?",
+                options: ["a) Desigualdade econômica", "b) Justiça social", "c) Lucro individual", "d) Livre concorrência"],
+                correct: 1
+            },
+            {
+                question: "Quem são representantes do socialismo utópico?",
+                options: ["a) Marx e Engels", "b) Saint-Simon, Fourier e Robert Owen", "c) Adam Smith e Ricardo", "d) Lenin e Trotsky"],
+                correct: 1
+            },
+            {
+                question: "Quem desenvolveu o socialismo científico?",
+                options: ["a) Proudhon", "b) Karl Marx e Friedrich Engels", "c) Robert Owen", "d) Saint-Simon"],
+                correct: 1
+            },
+            {
+                question: "Qual conceito central do socialismo científico?",
+                options: ["a) Luta de classes", "b) Harmonia social", "c) Livre mercado", "d) Neutralidade do Estado"],
+                correct: 0
+            },
+            {
+                question: "Segundo Marx, o capitalismo deveria ser:",
+                options: ["a) Fortalecido", "b) Mantido", "c) Superado", "d) Ignorado"],
+                correct: 2
+            }
+        ];
+
+        let currentQuestionIndex = 0;
+        let score = 0;
+        let hintsUsed = { eliminate: false, reveal: false, chance: false, skip: false };
+
+        function loadQuestion() {
+            const q = questions[currentQuestionIndex];
+            const quizDiv = document.getElementById('quiz');
+            quizDiv.innerHTML = `
+                <div class="question">
+                    <p>${q.question}</p>
+                    <div class="options">
+                        ${q.options.map((opt, idx) => `<button class="option" onclick="checkAnswer(${idx})">${opt}</button>`).join('')}
+                    </div>
+                    <div class="hints">
+                        <button class="hint-btn" id="eliminate" onclick="useHint('eliminate')">Eliminar 2 opções</button>
+                        <button class="hint-btn" id="reveal" onclick="useHint('reveal')">Revelar resposta</button>
+                        <button class="hint-btn" id="chance" onclick="useHint('chance')">Maior chance</button>
+                        <button class="hint-btn" id="skip" onclick="useHint('skip')">Pular pergunta</button>
+                    </div>
+                </div>
+            `;
+            updateHints();
+        }
+
+        function checkAnswer(selected) {
+            const q = questions[currentQuestionIndex];
+            const feedback = document.createElement('div');
+            feedback.className = 'feedback';
+            if (selected === q.correct) {
+                feedback.innerHTML = 'Correto! +1 ponto';
+                score++;
+                document.getElementById('score').textContent = score;
+            } else {
+                feedback.innerHTML = `Errado! A resposta correta é: ${q.options[q.correct]}`;
+            }
+            document.getElementById('quiz').appendChild(feedback);
+            setTimeout(() => {
+                currentQuestionIndex++;
+                if (currentQuestionIndex < questions.length) {
+                    loadQuestion();
+                } else {
+                    document.getElementById('quiz').innerHTML = `<div class="feedback">Fim do quiz! Pontuação final: ${score}/${questions.length}</div>`;
+                }
+            }, 2000);
+        }
+
+        function useHint(type) {
+            const q = questions[currentQuestionIndex];
+            const options = document.querySelectorAll('.option');
+            if (type === 'eliminate' && !hintsUsed.eliminate) {
+                hintsUsed.eliminate = true;
+                const incorrect = [0,1,2,3].filter(i => i !== q.correct);
+                const toRemove = incorrect.slice(0, 2);
+                toRemove.forEach(idx => options[idx].style.display = 'none');
+            } else if (type === 'reveal' && !hintsUsed.reveal) {
+                hintsUsed.reveal = true;
+                alert(`A resposta correta é: ${q.options[q.correct]}`);
+            } else if (type === 'chance' && !hintsUsed.chance) {
+                hintsUsed.chance = true;
+                alert('Dica: A resposta correta é uma das opções que começa com a letra da resposta correta. Pense na história!');
+            } else if (type === 'skip' && !hintsUsed.skip) {
+                hintsUsed.skip = true;
+                currentQuestionIndex++;
+                if (currentQuestionIndex < questions.length) {
+                    loadQuestion();
+                } else {
+                    document.getElementById('quiz').innerHTML = `<div class="feedback">Fim do quiz! Pontuação final: ${score}/${questions.length}</div>`;
+                }
+            }
+            updateHints();
+        }
+
+        function updateHints() {
+            document.getElementById('eliminate').disabled = hintsUsed.eliminate;
+            document.getElementById('reveal').disabled = hintsUsed.reveal;
+            document.getElementById('chance').disabled = hintsUsed.chance;
+            document.getElementById('skip').disabled = hintsUsed.skip;
+        }
+
+        loadQuestion();
+    </script>
+</body>
+</html>
